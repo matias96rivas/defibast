@@ -8,9 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="DEFIBAST: transporte de pasajeros, personal y traslados especiales con seguridad, puntualidad y confianza.">
 <title>DEFIBAST | Transporte seguro y confiable</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/van-carretera.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/van-carretera.png" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -46,9 +49,9 @@ main:focus{outline:none}
 
 /* ---------- Logo ---------- */
 .brand{display:inline-flex;align-items:center;gap:10px}
-.brand-logo{width:186px;height:auto;aspect-ratio:380/100;color:#fff}
-.brand-logo-lema{width:240px;aspect-ratio:520/130}
-@media (max-width:620px){.brand-logo{width:150px}}
+.brand-logo{display:block;width:220px;height:auto;aspect-ratio:2062/483}
+.brand-logo-lema{width:280px}
+@media (max-width:620px){.brand-logo{width:170px}}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
@@ -143,9 +146,13 @@ main:focus{outline:none}
 
 /* Clientes */
 .clients{background:var(--paper-2)}
-.logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.logo-row li{display:grid;place-items:center;min-height:84px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 15px/1.2 Manrope,sans-serif;color:#8A9591;text-align:center;transition:color .25s,border-color .25s}
+.logo-carousel{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-row{display:flex;gap:16px;width:max-content;list-style:none;padding:0;margin:0;animation:logos 32s linear infinite}
+.logo-row:hover,.logo-row:focus-within{animation-play-state:paused}
+@keyframes logos{to{transform:translateX(calc(-50% - 8px))}}
+.logo-row li{flex:0 0 200px;display:grid;place-items:center;min-height:84px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 15px/1.2 Manrope,sans-serif;color:#8A9591;text-align:center;transition:color .25s,border-color .25s}
 .logo-row li:hover{color:var(--text);border-color:#C9D3C8}
+.logo-row img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain}
 .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
 .quote{display:flex;flex-direction:column;gap:22px;margin:0;padding:30px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .quote .icon{width:30px;height:30px;color:var(--green);fill:currentColor;stroke:none}
@@ -205,7 +212,6 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
   .nav>.btn{display:none}
   .service-grid,.testimonials{grid-template-columns:1fr 1fr}
   .about-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
-  .logo-row{grid-template-columns:repeat(3,1fr)}
   .hero-bg{object-position:64% 50%}
   .hero::before{background:linear-gradient(90deg,rgba(11,23,22,.94),rgba(11,23,22,.6)),linear-gradient(0deg,rgba(11,23,22,.7),transparent 40%)}
 }
@@ -213,7 +219,7 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
   .container{width:min(1180px,100% - 32px)}
   .section{padding:72px 0}
   .service-grid,.testimonials{grid-template-columns:1fr}
-  .logo-row{grid-template-columns:1fr 1fr}
+  .logo-row li{flex-basis:160px;min-height:72px}
   .trust-row{gap:16px}
   .trust{padding:0;border-left:0;width:100%}
   .values{gap:14px}
@@ -225,6 +231,9 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .logo-carousel{-webkit-mask-image:none;mask-image:none}
+  .logo-row{width:auto;flex-wrap:wrap;justify-content:center}
+  .logo-row li[aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -232,16 +241,6 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="grad-marco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6CC51F"/><stop offset="1" stop-color="#A5ED48"/></linearGradient>
-    <symbol id="logo" viewBox="0 0 380 100">
-      <path d="M300 12H62L26 88H110" fill="none" stroke="url(#grad-marco)" stroke-width="7"/>
-      <text x="66" y="74" font-family="Manrope,'Segoe UI',Arial,sans-serif" font-style="italic" font-weight="800" font-size="64" textLength="300" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" fill="currentColor">DEFIBAST</text>
-    </symbol>
-    <symbol id="logo-lema" viewBox="0 0 520 130">
-      <path d="M300 12H62L26 112H120" fill="none" stroke="url(#grad-marco)" stroke-width="7"/>
-      <text x="66" y="80" font-family="Manrope,'Segoe UI',Arial,sans-serif" font-style="italic" font-weight="800" font-size="64" textLength="300" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" fill="currentColor">DEFIBAST</text>
-      <text x="140" y="110" font-family="'DM Sans','Segoe UI',Arial,sans-serif" font-weight="500" font-size="13" textLength="366" lengthAdjust="spacingAndGlyphs" letter-spacing="2.6" fill="currentColor" opacity=".7">SEGURIDAD Y CONFIANZA EN CADA VIAJE</text>
-    </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -267,7 +266,7 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
 
 <header class="topbar" id="topbar">
   <div class="container nav">
-    <a class="brand" href="#inicio" aria-label="DEFIBAST, inicio"><svg class="brand-logo" viewBox="0 0 380 100" aria-hidden="true"><use href="#logo"/></svg></a>
+    <a class="brand" href="#inicio" aria-label="DEFIBAST, inicio"><img class="brand-logo" src="img/DEFIBAST-logo-corregido.svg" alt="" width="2062" height="483"></a>
     <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
@@ -275,15 +274,15 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
       <a href="#clientes">Clientes</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <!-- Reemplazar 56900000000 por el WhatsApp comercial real (sólo dígitos, con código de país) -->
-    <a class="btn btn-primary btn-sm" href="https://wa.me/56900000000" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Contáctanos</a>
+    <!-- Reemplazar 56988750349 por el WhatsApp comercial real (sólo dígitos, con código de país) -->
+    <a class="btn btn-primary btn-sm" href="https://wa.me/56988750349?text=Hola%20DEFIBAST%2C%20quiero%20cotizar%20un%20servicio%20de%20transporte." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Contáctanos</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
 <main id="contenido" tabindex="-1">
   <section class="hero" id="inicio">
-    <img class="hero-bg" src="img/van-carretera.webp" alt="" width="1672" height="941" fetchpriority="high">
+    <img class="hero-bg" src="img/van-carretera.png" alt="" width="1672" height="941" fetchpriority="high">
     <div class="container">
       <div class="hero-content">
         <span class="eyebrow">Transporte de pasajeros</span>
@@ -312,15 +311,15 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
       </div>
       <div class="service-grid">
         <article class="service-card reveal">
-          <div class="service-image"><img loading="lazy" width="560" height="477" src="img/servicio-personal.webp" alt="Trabajadores con equipo de seguridad subiendo a una van de DEFIBAST"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span></div>
+          <div class="service-image"><img loading="lazy" width="560" height="477" src="img/servicio-personal.png" alt="Trabajadores con equipo de seguridad subiendo a una van de DEFIBAST"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span></div>
           <div class="service-body"><h3>Transporte de personal</h3><p>Traslado seguro y puntual de equipos de trabajo, con rutas y horarios coordinados.</p><a class="service-link" href="#contacto" aria-label="Cotizar transporte de personal"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </article>
         <article class="service-card reveal">
-          <div class="service-image"><img loading="lazy" width="556" height="477" src="img/servicio-especiales.webp" alt="Van de DEFIBAST en una carretera junto a un lago y montañas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span></div>
+          <div class="service-image"><img loading="lazy" width="556" height="477" src="img/servicio-especiales.png" alt="Van de DEFIBAST en una carretera junto a un lago y montañas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span></div>
           <div class="service-body"><h3>Traslados especiales</h3><p>Viajes privados, aeropuerto, turismo y eventos coordinados según tus necesidades.</p><a class="service-link" href="#contacto" aria-label="Cotizar traslados especiales"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </article>
         <article class="service-card reveal">
-          <div class="service-image"><img loading="lazy" width="628" height="477" src="img/servicio-corporativo.webp" alt="Ejecutivos caminando hacia una van de DEFIBAST frente a un edificio de oficinas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-bus"/></svg></span></div>
+          <div class="service-image"><img loading="lazy" width="628" height="477" src="img/servicio-corporativo.png" alt="Ejecutivos caminando hacia una van de DEFIBAST frente a un edificio de oficinas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-bus"/></svg></span></div>
           <div class="service-body"><h3>Transporte corporativo</h3><p>Soluciones de movilidad confiables y continuas para tu organización.</p><a class="service-link" href="#contacto" aria-label="Cotizar transporte corporativo"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </article>
       </div>
@@ -329,7 +328,7 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
 
   <section class="section about" id="nosotros">
     <div class="container about-grid">
-      <div class="about-visual reveal"><img loading="lazy" width="1672" height="941" src="img/van-carretera.webp" style="object-position:30% 50%" alt="Van de pasajeros en carretera al atardecer"></div>
+      <div class="about-visual reveal"><img loading="lazy" width="1672" height="941" src="img/van-carretera.png" style="object-position:30% 50%" alt="Van de pasajeros en carretera al atardecer"></div>
       <div class="about-copy reveal">
         <span class="eyebrow" style="color:var(--green-dark)">Sobre DEFIBAST</span>
         <h2>Tu aliado en transporte</h2>
@@ -351,10 +350,23 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
         <h2>Empresas que confían en nosotros</h2>
         <p>Trabajamos con organizaciones que necesitan trasladar a su gente con seguridad todos los días.</p>
       </div>
-      <!-- Nombres de ejemplo: reemplazar por los logos reales de los clientes -->
-      <ul class="logo-row reveal" style="list-style:none;padding:0;margin:0">
-        <li>Minera Andes</li><li>Colegio San Lucas</li><li>Agrícola Valle</li><li>Hotel Mirador</li><li>Clínica Central</li><li>Logística Sur</li>
-      </ul>
+      <div class="logo-carousel reveal">
+        <ul class="logo-row">
+          <li><img src="img/clientes/minera-andes.png" alt="Minera Andes" width="480" height="160" loading="lazy"></li>
+          <li><img src="img/clientes/colegio-san-lucas.png" alt="Colegio San Lucas" width="480" height="160" loading="lazy"></li>
+          <li><img src="img/clientes/agricola-valle.png" alt="Agrícola Valle" width="480" height="160" loading="lazy"></li>
+          <li><img src="img/clientes/hotel-mirador.png" alt="Hotel Mirador" width="480" height="160" loading="lazy"></li>
+          <li><img src="img/clientes/clinica-central.png" alt="Clínica Central" width="480" height="160" loading="lazy"></li>
+          <li><img src="img/clientes/logistica-sur.png" alt="Logística Sur" width="480" height="160" loading="lazy"></li>
+          <!-- Copia para que el carrusel avance sin cortes -->
+          <li aria-hidden="true"><img src="img/clientes/minera-andes.png" alt="" width="480" height="160" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/clientes/colegio-san-lucas.png" alt="" width="480" height="160" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/clientes/agricola-valle.png" alt="" width="480" height="160" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/clientes/hotel-mirador.png" alt="" width="480" height="160" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/clientes/clinica-central.png" alt="" width="480" height="160" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/clientes/logistica-sur.png" alt="" width="480" height="160" loading="lazy"></li>
+        </ul>
+      </div>
       <!-- Testimonios de ejemplo: reemplazar por citas reales con autorización -->
       <div class="testimonials">
         <figure class="quote reveal">
@@ -377,19 +389,19 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
   </section>
 
   <section class="contact" id="contacto">
-    <img class="contact-bg" src="img/van-carretera.webp" alt="" width="1672" height="941" loading="lazy">
+    <img class="contact-bg" src="img/van-carretera.png" alt="" width="1672" height="941" loading="lazy">
     <div class="container contact-grid">
       <div class="contact-copy reveal">
         <span class="eyebrow">Contáctanos</span>
         <h2>¿Necesitas un traslado?</h2>
         <p>Escríbenos y te entregaremos una solución rápida y personalizada.</p>
         <div class="contact-links">
-          <a class="btn btn-primary" href="https://wa.me/56900000000" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/56988750349?text=Hola%20DEFIBAST%2C%20quiero%20cotizar%20un%20servicio%20de%20transporte." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
           <a class="btn btn-outline" href="mailto:contacto@defibast.cl"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Enviar un correo</a>
         </div>
         <!-- Datos de ejemplo: reemplazar por los reales -->
         <ul class="contact-data">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+56900000000">+56&nbsp;9&nbsp;0000&nbsp;0000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+56988750349">+56&nbsp;9&nbsp;8875&nbsp;0349</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@defibast.cl">contacto@defibast.cl</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atención todos los días, de 7:00 a&nbsp;22:00</li>
         </ul>
@@ -412,19 +424,19 @@ footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
 
 <footer>
   <div class="container footer-inner">
-    <a class="brand" href="#inicio" aria-label="DEFIBAST, seguridad y confianza en cada viaje. Volver al inicio"><svg class="brand-logo brand-logo-lema" viewBox="0 0 520 130" aria-hidden="true"><use href="#logo-lema"/></svg></a>
+    <a class="brand" href="#inicio" aria-label="DEFIBAST, seguridad y confianza en cada viaje. Volver al inicio"><img class="brand-logo brand-logo-lema" src="img/DEFIBAST-logo-corregido.svg" alt="" width="2062" height="483" loading="lazy"></a>
     <nav class="footer-links" aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#clientes">Clientes</a><a href="#contacto">Contacto</a></nav>
     <span>© <span id="year"></span> <span translate="no">DEFIBAST</span>. Todos los derechos reservados.</span>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/56900000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="wa-float" href="https://wa.me/56988750349?text=Hola%20DEFIBAST%2C%20quiero%20cotizar%20un%20servicio%20de%20transporte." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script>
 document.documentElement.classList.add('js');
 document.getElementById('year').textContent = new Date().getFullYear();
 // Número de WhatsApp comercial (sólo dígitos, con código de país). Reemplazar por el real.
-const WHATSAPP = '56900000000';
+const WHATSAPP = '56988750349';
 
 // Entrada de la portada
 requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 60));
