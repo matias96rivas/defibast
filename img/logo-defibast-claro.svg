@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" width="520" height="130">
+  <!-- Logo DEFIBAST: marco verde abierto + nombre en cursiva. Versión para fondo claro. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6CC51F"/><stop offset="1" stop-color="#A5ED48"/>
+    </linearGradient>
+  </defs>
+  <path d="M300 12H62L26 112H120" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="miter"/>
+  <text x="66" y="80" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-style="italic" font-weight="800" font-size="64" textLength="300" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" fill="#0B1716">DEFIBAST</text>
+  <text x="140" y="110" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-weight="500" font-size="13" textLength="366" lengthAdjust="spacingAndGlyphs" letter-spacing="2.6" fill="#4A5653">SEGURIDAD Y CONFIANZA EN CADA VIAJE</text>
+</svg>

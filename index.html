@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1716">
+<!-- Versión de prueba: evita que Google la indexe. Quitar esta línea al publicar con datos reales. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="DEFIBAST: transporte de pasajeros, personal y traslados especiales con seguridad, puntualidad y confianza.">
+<title>DEFIBAST | Transporte seguro y confiable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/van-carretera.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1716;        /* fondo oscuro principal */
+  --ink-2:#12221F;
+  --ink-3:#1A2E2A;
+  --green:#6CC51F;      /* verde de marca */
+  --green-dark:#3F8E19;
+  --lime:#A5ED48;
+  --paper:#FFFFFF;
+  --paper-2:#F4F7F3;
+  --text:#14201E;
+  --muted:#5E6B67;
+  --line:#E3E9E2;
+  --shadow:0 20px 50px -24px rgba(11,23,22,.28);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:rgba(108,197,31,.2)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.container{width:min(1180px,100% - 48px);margin-inline:auto}
+section{scroll-margin-top:80px}
+.saltar{position:absolute;left:16px;top:-60px;z-index:200;background:var(--green);color:var(--ink);padding:10px 18px;border-radius:8px;font-weight:700;transition:top .2s}
+.saltar:focus{top:12px}
+main:focus{outline:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Logo ---------- */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-logo{width:186px;height:auto;aspect-ratio:380/100;color:#fff}
+.brand-logo-lema{width:240px;aspect-ratio:520/130}
+@media (max-width:620px){.brand-logo{width:150px}}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
+.btn .icon{width:18px;height:18px}
+.btn-primary{background:var(--green);color:#0B1A06;border-color:var(--green)}
+.btn-primary:hover{background:var(--lime);border-color:var(--lime);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(108,197,31,.7)}
+.btn-primary .arrow{transition:transform .25s var(--ease)}
+.btn-primary:hover .arrow{transform:translateX(4px)}
+.btn-outline{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.04)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px}
+
+/* ---------- Encabezado ---------- */
+.topbar{position:fixed;inset:0 0 auto;z-index:100;color:#fff;transition:background-color .35s,box-shadow .35s,border-color .35s;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar.solid{background:rgba(11,23,22,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px rgba(0,0,0,.6)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.nav-links{display:flex;gap:38px;font-size:15px;font-weight:500}
+.nav-links a{position:relative;padding:8px 0;color:rgba(255,255,255,.82);transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);border-radius:2px;transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a[aria-current="true"]{color:#fff}
+.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
+.menu-toggle{display:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px}
+.menu-toggle .icon{width:24px;height:24px}
+
+/* ---------- Portada ---------- */
+.hero{position:relative;min-height:min(760px,100svh);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+.loaded .hero-bg{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,23,22,.96) 0%,rgba(11,23,22,.86) 32%,rgba(11,23,22,.35) 62%,rgba(11,23,22,.05) 100%),linear-gradient(0deg,rgba(11,23,22,.7) 0%,transparent 35%)}
+.hero-content{position:relative;z-index:2;padding:130px 0 70px;max-width:600px}
+.eyebrow{display:inline-block;color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.hero h1{margin-top:18px;font-size:clamp(40px,5.4vw,64px);line-height:1.06;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--lime)}
+.hero .rule{width:56px;height:4px;border-radius:2px;background:var(--green);margin:28px 0 24px}
+.hero-copy{max-width:440px;font-size:18px;color:rgba(255,255,255,.8)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.trust-row{display:flex;flex-wrap:wrap;margin-top:56px}
+.trust{display:flex;align-items:center;gap:12px;padding:0 28px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.88);border-left:1px solid rgba(255,255,255,.18)}
+.trust:first-child{padding-left:0;border-left:0}
+.trust .icon{width:30px;height:30px;color:var(--green);stroke-width:1.5}
+/* Entrada de la portada */
+.js .hero-content>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.loaded .hero-content>*{opacity:1;transform:none}
+.loaded .hero-content>*:nth-child(2){transition-delay:.08s}
+.loaded .hero-content>*:nth-child(3){transition-delay:.16s}
+.loaded .hero-content>*:nth-child(4){transition-delay:.22s}
+.loaded .hero-content>*:nth-child(5){transition-delay:.3s}
+.loaded .hero-content>*:nth-child(6){transition-delay:.4s}
+
+/* ---------- Secciones ---------- */
+.section{padding:100px 0}
+.section-head{max-width:640px;margin:0 auto 52px;text-align:center}
+.section-head .eyebrow{color:var(--green-dark)}
+.section h2{font-size:clamp(30px,3.6vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-top:12px}
+.section-head p{margin-top:14px;color:var(--muted);font-size:17px}
+
+/* Revelado al hacer scroll (sutil) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* Servicios */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.service-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px -14px rgba(11,23,22,.18);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.service-image{position:relative;height:200px;overflow:hidden;background:var(--ink-3)}
+.service-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.service-card:hover .service-image img{transform:scale(1.06)}
+.service-icon{position:absolute;left:20px;bottom:-24px;z-index:1;width:50px;height:50px;display:grid;place-items:center;border-radius:12px;background:var(--green-dark);color:#fff;box-shadow:0 0 0 4px #fff}
+.service-icon .icon{width:24px;height:24px}
+.service-body{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;padding:40px 22px 24px;flex:1}
+.service-body h3{grid-column:1/-1;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.service-body p{color:var(--muted);font-size:15px}
+.service-link{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper-2);color:var(--text);transition:background-color .25s,color .25s,border-color .25s}
+.service-link .icon{width:18px;height:18px}
+.service-card:hover .service-link{background:var(--green);border-color:var(--green);color:#0B1A06}
+/* Enlace extendido: toda la tarjeta es clicable */
+.service-link::after{content:"";position:absolute;inset:0}
+
+/* Nosotros */
+.about{padding-top:40px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:72px;align-items:center}
+.about-visual{position:relative;padding:28px 10px 28px 28px}
+.about-visual img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);background:var(--ink-3)}
+.about-visual::before,.about-visual::after{content:"";position:absolute;width:34%;height:28%;background:linear-gradient(135deg,var(--lime),var(--green));clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.about-visual::before{top:0;left:0}
+.about-visual::after{bottom:0;right:0}
+.about-copy p{margin-top:18px;color:var(--muted);font-size:17px;max-width:34em}
+.values{display:flex;flex-wrap:wrap;margin-top:34px}
+.value{display:flex;align-items:center;gap:12px;padding:6px 26px;border-left:1px solid var(--line);font-family:Manrope,sans-serif;font-weight:700;font-size:16px}
+.value:first-child{padding-left:0;border-left:0}
+.value .icon{width:30px;height:30px;color:var(--green-dark);stroke-width:1.5}
+
+/* Clientes */
+.clients{background:var(--paper-2)}
+.logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.logo-row li{display:grid;place-items:center;min-height:84px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 15px/1.2 Manrope,sans-serif;color:#8A9591;text-align:center;transition:color .25s,border-color .25s}
+.logo-row li:hover{color:var(--text);border-color:#C9D3C8}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.quote{display:flex;flex-direction:column;gap:22px;margin:0;padding:30px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.quote .icon{width:30px;height:30px;color:var(--green);fill:currentColor;stroke:none}
+.quote blockquote{margin:0;flex:1;font-size:16.5px}
+.quote figcaption{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.quote figcaption b{display:block;color:var(--text);font-size:15px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ink-3);color:var(--lime);font:700 14px Manrope,sans-serif;flex:none}
+
+/* Contacto */
+.contact{position:relative;padding:100px 0;color:#fff;background:var(--ink);overflow:hidden}
+.contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 40%;opacity:.35}
+.contact::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,23,22,.96) 30%,rgba(11,23,22,.75))}
+.contact-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.contact .eyebrow{color:var(--lime)}
+.contact h2{color:#fff;margin-top:12px;font-size:clamp(32px,3.8vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.contact-copy p{margin-top:16px;max-width:30em;color:rgba(255,255,255,.75);font-size:17px}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.contact-data{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:14px;color:rgba(255,255,255,.8);font-size:15px}
+.contact-data li{display:flex;align-items:center;gap:12px}
+.contact-data .icon{color:var(--green)}
+.contact-form{padding:32px;border-radius:18px;background:rgba(18,34,31,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.contact-form h3{font-size:22px;font-weight:700;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{position:relative;margin-bottom:14px}
+.field .icon{position:absolute;left:14px;top:15px;width:18px;height:18px;color:rgba(255,255,255,.55);pointer-events:none}
+.field input,.field textarea{width:100%;min-height:50px;padding:13px 14px 13px 42px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.05);color:#fff;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.5)}
+.field input:hover,.field textarea:hover{border-color:rgba(255,255,255,.4)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--lime);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(165,237,72,.25)}
+.field .error{display:none;margin-top:6px;font-size:13px;color:#FFB4A8}
+.field.invalid input,.field.invalid textarea{border-color:#FF8A78}
+.field.invalid .error{display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.contact-form .btn{width:100%;margin-top:4px}
+.form-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55)}
+
+/* Pie */
+footer{background:#071110;color:rgba(255,255,255,.6);font-size:14px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px 0}
+.footer-links{display:flex;gap:26px}
+.footer-links a:hover{color:#fff}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);transition:transform .25s var(--ease)}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:28px;height:28px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:980px){
+  .nav-links{position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px 20px;background:rgba(11,23,22,.98);border-top:1px solid rgba(255,255,255,.08);overscroll-behavior:contain;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .4s var(--ease),visibility .4s}
+  .topbar.open .nav-links{clip-path:inset(0 0 0 0);visibility:visible}
+  .topbar.open{background:rgba(11,23,22,.98)}
+  .nav-links a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px}
+  .nav-links a::after{display:none}
+  .menu-toggle{display:block}
+  .nav>.btn{display:none}
+  .service-grid,.testimonials{grid-template-columns:1fr 1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .logo-row{grid-template-columns:repeat(3,1fr)}
+  .hero-bg{object-position:64% 50%}
+  .hero::before{background:linear-gradient(90deg,rgba(11,23,22,.94),rgba(11,23,22,.6)),linear-gradient(0deg,rgba(11,23,22,.7),transparent 40%)}
+}
+@media (max-width:620px){
+  .container{width:min(1180px,100% - 32px)}
+  .section{padding:72px 0}
+  .service-grid,.testimonials{grid-template-columns:1fr}
+  .logo-row{grid-template-columns:1fr 1fr}
+  .trust-row{gap:16px}
+  .trust{padding:0;border-left:0;width:100%}
+  .values{gap:14px}
+  .value{padding:0;border-left:0;width:100%}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .contact-form{padding:24px 18px}
+  .hero-copy{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad-marco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6CC51F"/><stop offset="1" stop-color="#A5ED48"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 380 100">
+      <path d="M300 12H62L26 88H110" fill="none" stroke="url(#grad-marco)" stroke-width="7"/>
+      <text x="66" y="74" font-family="Manrope,'Segoe UI',Arial,sans-serif" font-style="italic" font-weight="800" font-size="64" textLength="300" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" fill="currentColor">DEFIBAST</text>
+    </symbol>
+    <symbol id="logo-lema" viewBox="0 0 520 130">
+      <path d="M300 12H62L26 112H120" fill="none" stroke="url(#grad-marco)" stroke-width="7"/>
+      <text x="66" y="80" font-family="Manrope,'Segoe UI',Arial,sans-serif" font-style="italic" font-weight="800" font-size="64" textLength="300" lengthAdjust="spacingAndGlyphs" letter-spacing="-1" fill="currentColor">DEFIBAST</text>
+      <text x="140" y="110" font-family="'DM Sans','Segoe UI',Arial,sans-serif" font-weight="500" font-size="13" textLength="366" lengthAdjust="spacingAndGlyphs" letter-spacing="2.6" fill="currentColor" opacity=".7">SEGURIDAD Y CONFIANZA EN CADA VIAJE</text>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="16" cy="16" r="3"/><path d="M16 15v1.2l.8.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l.6-.6a1 1 0 0 0 0-1.4"/><path d="M14 14l2.5 2.5a1 1 0 0 0 1.4 0l.6-.6a1 1 0 0 0 0-1.4L15 11"/><path d="M21 8l-4-4-4 2-3-1-4 4 7 7"/><path d="M3 8l4 4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 2.5-3 4h3v7zM13 18v-5c0-4 2-7 6-8l1 2c-2 1-3 2.5-3 4h3v7z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar" id="topbar">
+  <div class="container nav">
+    <a class="brand" href="#inicio" aria-label="DEFIBAST, inicio"><svg class="brand-logo" viewBox="0 0 380 100" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <!-- Reemplazar 56900000000 por el WhatsApp comercial real (sólo dígitos, con código de país) -->
+    <a class="btn btn-primary btn-sm" href="https://wa.me/56900000000" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Contáctanos</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="hero" id="inicio">
+    <img class="hero-bg" src="img/van-carretera.webp" alt="" width="1672" height="941" fetchpriority="high">
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">Transporte de pasajeros</span>
+        <h1>Seguridad y confianza en <span>cada viaje</span></h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="hero-copy">Traslado de personas con altos estándares de seguridad, puntualidad y un servicio cercano y profesional.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#servicios">Conoce nuestros servicios <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="#contacto"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Contáctanos</a>
+        </div>
+        <ul class="trust-row" role="list" style="list-style:none;padding:0">
+          <li class="trust"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Seguridad<br>garantizada</span></li>
+          <li class="trust"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Conductores<br>profesionales</span></li>
+          <li class="trust"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Puntualidad<br>en cada traslado</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nuestros servicios</span>
+        <h2>Soluciones de transporte a tu medida</h2>
+        <p>Ofrecemos servicios de traslado seguros, cómodos y eficientes para personas, empresas e instituciones.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <div class="service-image"><img loading="lazy" width="560" height="477" src="img/servicio-personal.webp" alt="Trabajadores con equipo de seguridad subiendo a una van de DEFIBAST"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span></div>
+          <div class="service-body"><h3>Transporte de personal</h3><p>Traslado seguro y puntual de equipos de trabajo, con rutas y horarios coordinados.</p><a class="service-link" href="#contacto" aria-label="Cotizar transporte de personal"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-image"><img loading="lazy" width="556" height="477" src="img/servicio-especiales.webp" alt="Van de DEFIBAST en una carretera junto a un lago y montañas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span></div>
+          <div class="service-body"><h3>Traslados especiales</h3><p>Viajes privados, aeropuerto, turismo y eventos coordinados según tus necesidades.</p><a class="service-link" href="#contacto" aria-label="Cotizar traslados especiales"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-image"><img loading="lazy" width="628" height="477" src="img/servicio-corporativo.webp" alt="Ejecutivos caminando hacia una van de DEFIBAST frente a un edificio de oficinas"><span class="service-icon" aria-hidden="true"><svg class="icon"><use href="#i-bus"/></svg></span></div>
+          <div class="service-body"><h3>Transporte corporativo</h3><p>Soluciones de movilidad confiables y continuas para tu organización.</p><a class="service-link" href="#contacto" aria-label="Cotizar transporte corporativo"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="nosotros">
+    <div class="container about-grid">
+      <div class="about-visual reveal"><img loading="lazy" width="1672" height="941" src="img/van-carretera.webp" style="object-position:30% 50%" alt="Van de pasajeros en carretera al atardecer"></div>
+      <div class="about-copy reveal">
+        <span class="eyebrow" style="color:var(--green-dark)">Sobre DEFIBAST</span>
+        <h2>Tu aliado en transporte</h2>
+        <p>En <span translate="no">DEFIBAST</span> nos especializamos en el traslado de personas, ofreciendo un servicio seguro, eficiente y de confianza.</p>
+        <p>Nuestro compromiso es entregar una experiencia de viaje cómoda y puntual, con conductores profesionales, vehículos mantenidos al día y comunicación clara en cada etapa.</p>
+        <ul class="values" style="list-style:none;padding:0">
+          <li class="value"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Seguridad</li>
+          <li class="value"><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg>Confianza</li>
+          <li class="value"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Calidad de servicio</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section clients" id="clientes">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Clientes</span>
+        <h2>Empresas que confían en nosotros</h2>
+        <p>Trabajamos con organizaciones que necesitan trasladar a su gente con seguridad todos los días.</p>
+      </div>
+      <!-- Nombres de ejemplo: reemplazar por los logos reales de los clientes -->
+      <ul class="logo-row reveal" style="list-style:none;padding:0;margin:0">
+        <li>Minera Andes</li><li>Colegio San Lucas</li><li>Agrícola Valle</li><li>Hotel Mirador</li><li>Clínica Central</li><li>Logística Sur</li>
+      </ul>
+      <!-- Testimonios de ejemplo: reemplazar por citas reales con autorización -->
+      <div class="testimonials">
+        <figure class="quote reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>“Llevamos tres años con DEFIBAST para el traslado de nuestro personal. Puntuales y siempre atentos a cada detalle.”</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">MA</span><span><b>Marcela A.</b>Jefa de personas, Minera Andes</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>“Los apoderados están tranquilos: conductores amables, vehículos impecables y comunicación constante.”</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">JR</span><span><b>Jorge R.</b>Director, Colegio San Lucas</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>“Coordinaron el traslado de 200 invitados en distintos horarios sin ningún problema.”</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">HM</span><span><b>Hotel Mirador</b>Área de eventos</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <img class="contact-bg" src="img/van-carretera.webp" alt="" width="1672" height="941" loading="lazy">
+    <div class="container contact-grid">
+      <div class="contact-copy reveal">
+        <span class="eyebrow">Contáctanos</span>
+        <h2>¿Necesitas un traslado?</h2>
+        <p>Escríbenos y te entregaremos una solución rápida y personalizada.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://wa.me/56900000000" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn btn-outline" href="mailto:contacto@defibast.cl"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Enviar un correo</a>
+        </div>
+        <!-- Datos de ejemplo: reemplazar por los reales -->
+        <ul class="contact-data">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+56900000000">+56&nbsp;9&nbsp;0000&nbsp;0000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@defibast.cl">contacto@defibast.cl</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atención todos los días, de 7:00 a&nbsp;22:00</li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal" id="quoteForm" novalidate>
+        <h3>Solicita una cotización</h3>
+        <div class="form-row">
+          <div class="field"><label class="sr-only" for="name">Nombre</label><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><input id="name" name="name" autocomplete="name" placeholder="Nombre" required aria-describedby="e-name"><span class="error" id="e-name">Escribe tu nombre.</span></div>
+          <div class="field"><label class="sr-only" for="phone">Teléfono</label><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Teléfono" required aria-describedby="e-phone"><span class="error" id="e-phone">Escribe un teléfono para responderte.</span></div>
+        </div>
+        <div class="field"><label class="sr-only" for="email">Correo electrónico</label><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="Correo electrónico"></div>
+        <div class="field"><label class="sr-only" for="message">Cuéntanos tu necesidad de transporte</label><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><textarea id="message" name="message" autocomplete="off" placeholder="Cuéntanos tu necesidad de transporte: origen, destino, fecha y pasajeros…" required aria-describedby="e-message"></textarea><span class="error" id="e-message">Cuéntanos qué traslado necesitas.</span></div>
+        <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Enviar solicitud</button>
+        <p class="form-note">Al enviar se abrirá WhatsApp con tu solicitud lista para revisarla antes de mandarla.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="brand" href="#inicio" aria-label="DEFIBAST, seguridad y confianza en cada viaje. Volver al inicio"><svg class="brand-logo brand-logo-lema" viewBox="0 0 520 130" aria-hidden="true"><use href="#logo-lema"/></svg></a>
+    <nav class="footer-links" aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#clientes">Clientes</a><a href="#contacto">Contacto</a></nav>
+    <span>© <span id="year"></span> <span translate="no">DEFIBAST</span>. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/56900000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('year').textContent = new Date().getFullYear();
+// Número de WhatsApp comercial (sólo dígitos, con código de país). Reemplazar por el real.
+const WHATSAPP = '56900000000';
+
+// Entrada de la portada
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 60));
+
+// Encabezado sólido al bajar
+const topbar = document.getElementById('topbar');
+const onScroll = () => topbar.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Menú móvil
+const toggle = document.getElementById('menuToggle');
+function setMenu(open){
+  topbar.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+}
+toggle.addEventListener('click', () => setMenu(!topbar.classList.contains('open')));
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// Revelado sutil al hacer scroll
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const group = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+  e.target.style.transitionDelay = (Math.max(group.indexOf(e.target), 0) * 0.08) + 's';
+  e.target.classList.add('visible'); io.unobserve(e.target);
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Sección activa en el menú
+const links = [...document.querySelectorAll('#navLinks a')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+let activeObs;
+function watchSections(){
+  activeObs?.disconnect();
+  activeObs = new IntersectionObserver(entries => entries.forEach(e => {
+    links[sections.indexOf(e.target)].setAttribute('aria-current', e.isIntersecting ? 'true' : 'false');
+  }), {rootMargin:`-90px 0px -${Math.max(innerHeight - 91, 0)}px 0px`});
+  sections.forEach(s => activeObs.observe(s));
+}
+watchSections();
+addEventListener('resize', () => { clearTimeout(watchSections.t); watchSections.t = setTimeout(watchSections, 200); });
+
+// Formulario: valida y abre WhatsApp con la solicitud preparada
+const form = document.getElementById('quoteForm');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let first = null;
+  form.querySelectorAll('[required]').forEach(i => {
+    const bad = !i.value.trim();
+    i.closest('.field').classList.toggle('invalid', bad);
+    i.setAttribute('aria-invalid', bad);
+    if (bad && !first) first = i;
+  });
+  if (first) { first.focus(); return; }
+  const d = new FormData(form);
+  const msg = [
+    'Hola, quiero solicitar una cotización.',
+    `Nombre: ${d.get('name')}`,
+    `Teléfono: ${d.get('phone')}`,
+    d.get('email') ? `Correo: ${d.get('email')}` : null,
+    `Detalle del traslado: ${d.get('message')}`
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+form.querySelectorAll('[required]').forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('invalid')));
+</script>
+</body>
+</html>
